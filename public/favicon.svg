@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#15110e"/>
+  <rect x="3" y="3" width="58" height="58" rx="12" fill="none" stroke="#ffcb1f" stroke-width="2.5"/>
+  <!-- Rear wheels -->
+  <circle cx="17" cy="48" r="8.5" fill="none" stroke="#e2e8f0" stroke-width="3.2"/>
+  <circle cx="17" cy="48" r="3" fill="#ffcb1f"/>
+  <!-- Front wheel -->
+  <circle cx="48" cy="49" r="7.5" fill="none" stroke="#e2e8f0" stroke-width="3.2"/>
+  <circle cx="48" cy="49" r="2.6" fill="#ffcb1f"/>
+  <!-- Chassis & body -->
+  <rect x="9" y="31" width="24" height="12" rx="3" fill="#1d63db"/>
+  <rect x="32" y="35" width="16" height="6" rx="2" fill="#16a34a"/>
+  <path d="M44 21 L47 45" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="51" cy="28" r="3" fill="#fff5b8"/>
+  <!-- Decorative floral canopy -->
+  <path d="M8 32 A13 13 0 0 1 34 32 Z" fill="#ff3fa4" stroke="#ffcb1f" stroke-width="2.2"/>
+  <circle cx="21" cy="23" r="3.4" fill="#ffcb1f"/>
+  <!-- Driver -->
+  <circle cx="38" cy="22" r="4.2" fill="#d89b6e"/>
+  <rect x="35" y="26.5" width="6.5" height="9" rx="2" fill="#f7efe0"/>
+  <rect x="35" y="26.5" width="2.4" height="8" rx="1" fill="#d9383a"/>
+</svg>

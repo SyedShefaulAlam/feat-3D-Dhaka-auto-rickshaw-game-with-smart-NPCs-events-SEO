@@ -1,0 +1,33 @@
+{
+  "name": "baper-rasta",
+  "private": true,
+  "version": "1.0.0",
+  "description": "বাপের রাস্তা (Baper Rasta) — A 3D Three.js satirical Dhaka auto-rickshaw arcade web game featuring smart NPC traffic, dynamic Dhaka street events, custom rickshaw art garage, and Potato-to-High WebGL scaling.",
+  "keywords": [
+    "baper-rasta",
+    "dhaka",
+    "auto-rickshaw",
+    "banglar-tesla",
+    "threejs",
+    "webgl",
+    "typescript",
+    "arcade-game",
+    "bangladesh"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.170.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3"
+  }
+}

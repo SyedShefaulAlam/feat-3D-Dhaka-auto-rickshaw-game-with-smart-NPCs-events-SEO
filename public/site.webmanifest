@@ -1,0 +1,24 @@
+{
+  "name": "বাপের রাস্তা — Baper Rasta",
+  "short_name": "বাপের রাস্তা",
+  "description": "3D Dhaka Auto-Rickshaw ('Banglar Tesla') arcade driving game built with Three.js & TypeScript.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#15110e",
+  "theme_color": "#15110e",
+  "lang": "bn",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./og-card.png",
+      "sizes": "1280x720",
+      "type": "image/png"
+    }
+  ]
+}

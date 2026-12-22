@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#15110e" />
+    <title>বাপের রাস্তা — Baper Rasta | 3D Dhaka Auto-Rickshaw Game</title>
+    <meta
+      name="description"
+      content="Play বাপের রাস্তা (Baper Rasta), a 3D Three.js Dhaka auto-rickshaw arcade game! Dodge buses & mobs, unlock rickshaw art, race across Dhaka stands & print Doinik Janjot."
+    />
+    <meta
+      name="keywords"
+      content="Baper Rasta, বাপের রাস্তা, Dhaka auto rickshaw game, Banglar Tesla, 3D browser game, Three.js WebGL game, Bangladesh satirical game, rickshaw art game"
+    />
+    <meta name="author" content="Baper Rasta Community" />
+    <meta name="application-name" content="বাপের রাস্তা — Baper Rasta" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="বাপের রাস্তা" />
+
+    <!-- Icons & PWA Manifest -->
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./og-card.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+
+    <!-- Open Graph (Facebook / LinkedIn / Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="বাপের রাস্তা — Baper Rasta | 3D Dhaka Auto-Rickshaw Game" />
+    <meta
+      property="og:description"
+      content="Give your kid a Banglar Tesla: no licence, no brakes. Smash through Dhaka traffic, evade angry mobs, pick up passengers, and race across Iconic Dhaka stands in 3D WebGL!"
+    />
+    <meta property="og:image" content="./og-card.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    <meta property="og:image:alt" content="বাপের রাস্তা (Baper Rasta) 3D Dhaka auto-rickshaw gameplay scene with Metro Rail, Tong tea stall, and Wedding Gate" />
+    <meta property="og:locale" content="bn_BD" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="বাপের রাস্তা — Baper Rasta" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="বাপের রাস্তা — Baper Rasta | 3D Dhaka Auto-Rickshaw Game" />
+    <meta
+      name="twitter:description"
+      content="3D Three.js Dhaka auto-rickshaw arcade chaos: outrun buses & mobs, unlock rickshaw art, survive WASA digging & load-shedding!"
+    />
+    <meta name="twitter:image" content="./og-card.png" />
+
+    <!-- Structured Data (VideoGame Schema) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "বাপের রাস্তা — Baper Rasta",
+        "alternateName": ["Baper Rasta", "বাপের রাস্তা", "Banglar Tesla"],
+        "description": "A satirical 3D Three.js Dhaka auto-rickshaw arcade driving game featuring 7 Dhaka stands, 3 arcade races, smart NPC traffic AI, dynamic street events, a 3D rickshaw-art garage, and Potato-to-High WebGL scaling.",
+        "genre": ["Arcade", "Driving", "3D Action", "Satire"],
+        "gamePlatform": ["Web Browser", "WebGL"],
+        "applicationCategory": "Game",
+        "operatingSystem": "Any",
+        "playMode": "SinglePlayer",
+        "inLanguage": ["bn", "en"],
+        "image": "./og-card.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "BDT",
+          "availability": "https://schema.org/InStock"
+        }
+      }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;700;800&family=Baloo+Da+2:wght@600;700;800&family=Galada&family=Hind+Siliguri:wght@500;700&family=Share+Tech+Mono&family=Tiro+Bangla&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <noscript>
+      <div style="padding:24px;font-family:sans-serif;background:#15110e;color:#f7efe0;text-align:center;">
+        <h1>বাপের রাস্তা — Baper Rasta</h1>
+        <p>Please enable JavaScript and WebGL to play this 3D Dhaka auto-rickshaw arcade game.</p>
+      </div>
+    </noscript>
+    <div id="app">
+      <!-- Live 3D Dhaka WebGL Canvas -->
+      <canvas id="c" role="img" aria-label="Baper Rasta 3D Dhaka Auto-Rickshaw WebGL Canvas"></canvas>
+
+      <!-- Approaching Bus Rear Edge Red Warning Glows -->
+      <div id="rearGlowL" class="rear-glow rear-glow-l"></div>
+      <div id="rearGlowR" class="rear-glow rear-glow-r"></div>
+
+      <!-- ===================== MAIN MENU ===================== -->
+      <section id="menu" class="screen">
+        <header class="home-top">
+          <div class="social-row">
+            <button class="icon-circle fb" id="btnSocialFb" title="Facebook" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg>
+            </button>
+            <button class="icon-circle ig" id="btnSocialIg" title="Instagram" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+            </button>
+            <button class="icon-circle yt" id="btnSocialYt" title="YouTube" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5 3-5 3z"/></svg>
+            </button>
+            <button class="icon-circle tea" id="btnSocialTea" title="এক কাপ চা" aria-label="Tea">
+              <svg class="tea-svg" viewBox="0 0 24 24" width="21" height="21" fill="none">
+                <path class="steam" d="M8.5 7c0-1.4 1.2-1.8 1.2-3.2M12.5 7c0-1.4 1.2-1.8 1.2-3.2" stroke="#8a5a32" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M5 10h11v4.5a4.5 4.5 0 0 1-4.5 4.5h-2A4.5 4.5 0 0 1 5 14.5V10z" fill="#7c3e16" stroke="#3a1f0d" stroke-width="1.6"/>
+                <path d="M16 11h1.5a2 2 0 0 1 0 4H16" stroke="#3a1f0d" stroke-width="1.6"/>
+                <path d="M4 19.5h13" stroke="#3a1f0d" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+          <div class="top-right">
+            <button class="acct-pill" id="acctOpen">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>
+              <span id="acctLabel">লগইন</span>
+              <span class="no-papers-tag" id="noPapersTag">কাগজ নাই</span>
+            </button>
+            <button class="gear-btn" id="settingsOpen" aria-label="Settings">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </button>
+            <button class="wanted-btn" id="wantedOpen">
+              <span class="dagi-dot"></span>
+              <span data-i18n="mostWanted">মোস্ট ওয়ান্টেড</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="home-center">
+          <div class="home-hero">
+            <div class="garland-strip" aria-hidden="true"></div>
+            <h1 class="hero-logo">বাপের রাস্তা</h1>
+            <div class="hero-sub">BAPER RASTA · <span>BaperRasta.com</span></div>
+            <p class="hero-tagline" data-i18n="tagline">রাস্তা কি আপনার বাপের?</p>
+            <p class="hero-subline" data-i18n="subline">আপনার সন্তানকে টেসলা দিন: নো লাইসেন্স, নো ব্রেক।</p>
+          </div>
+
+          <details id="help" class="rules-card" open>
+            <summary class="rules-summary">
+              <span id="bestLossSummary" class="best-loss-chip hidden"></span>
+              <span class="rules-toggle-label">
+                <span data-i18n="howToPlay">কীভাবে খেলবেন</span>
+                <span class="chev">⌄</span>
+              </span>
+            </summary>
+            <div class="rules-body">
+              <div class="rules-bouquet" aria-hidden="true"></div>
+              <div class="rules-grid">
+                <div class="rule-item">
+                  <span class="rule-ico ico-crash">💥</span>
+                  <div>
+                    <strong data-i18n="rule1Title">ধাক্কা দেন</strong>
+                    <p data-i18n="rule1Desc">গাড়ি, বাইক, দোকান: যত ভাঙবেন, তত জাতীয় ক্ষতি</p>
+                  </div>
+                </div>
+                <div class="rule-item">
+                  <span class="rule-ico ico-bus">🚌</span>
+                  <div>
+                    <strong data-i18n="rule2Title">বাস-ট্রাক ছুঁলেই শেষ</strong>
+                    <p data-i18n="rule2Desc">নিচে লাল আলো মানে দূরে থাকেন</p>
+                  </div>
+                </div>
+                <div class="rule-item">
+                  <span class="rule-ico ico-mob">🏃</span>
+                  <div>
+                    <strong data-i18n="rule3Title">পাবলিক দৌড়াবে</strong>
+                    <p data-i18n="rule3Desc">ধরতে পারলে ধোলাই, তার আগেই পালান</p>
+                  </div>
+                </div>
+                <div class="rule-item">
+                  <span class="rule-ico ico-charge">⚡</span>
+                  <div>
+                    <strong data-i18n="rule4Title">চার্জ শেষ?</strong>
+                    <p data-i18n="rule4Desc">হলুদ দাগে থামেন, লাইন সরাসরি মেইন থেকে</p>
+                  </div>
+                </div>
+                <div class="rule-item">
+                  <span class="rule-ico ico-mama">৳</span>
+                  <div>
+                    <strong data-i18n="rule5Title">সানডে মানডে ক্লোজ</strong>
+                    <p data-i18n="rule5Desc">গোলাপি দাগে মামাকে চা-পানি, মামলা ক্লোজ</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="key-pills-row">
+                <span class="kp"><kbd>W</kbd><kbd>↑</kbd> <span data-i18n="go">চালান</span></span>
+                <span class="kp"><kbd>S</kbd><kbd>↓</kbd> <span data-i18n="brake">ব্রেক</span></span>
+                <span class="kp"><kbd>A</kbd><kbd>D</kbd> <span data-i18n="steer">ঘোরান</span></span>
+                <span class="kp"><kbd>Shift</kbd><kbd>Space</kbd> টান দেন</span>
+                <span class="kp"><kbd>H</kbd> <span data-i18n="horn">হর্ন</span></span>
+                <span class="kp"><kbd>B</kbd> <span data-i18n="bomb">শব্দবোমা</span></span>
+                <span class="kp"><kbd>M</kbd> <span data-i18n="sound">শব্দ</span></span>
+                <span class="kp"><kbd>C</kbd> <span data-i18n="camera">ক্যামেরা</span></span>
+                <span class="kp"><kbd>V</kbd> <span data-i18n="rearView">পেছনে দেখুন</span></span>
+                <span class="kp"><kbd>মাউস</kbd> <span data-i18n="mouseDrag">টেনে চারপাশ দেখুন</span></span>
+                <span class="kp"><kbd>P</kbd><kbd>Esc</kbd> <span data-i18n="pause">থামান</span></span>
+                <span class="kp kp-gold">🎮 কন্ট্রোলারও চলে</span>
+              </div>
+              <p class="rollover-note" data-i18n="rolloverNote"></p>
+            </div>
+          </details>
+
+          <div class="home-dock">
+            <button id="playBtn" class="play-cta" data-i18n="hitTheRoad">রাস্তায় নামেন</button>
+            <div class="dock-tiles" id="dockTiles">
+              <button class="dock-tile" id="placeBtn">
+                <span class="tile-ico">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffcb1f" stroke-width="2.1"><path d="M12 21s-6-5.7-6-10.5a6 6 0 1 1 12 0C18 15.3 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2" fill="#ffcb1f"/></svg>
+                </span>
+                <span class="tile-text">
+                  <strong data-i18n="stand">স্ট্যান্ড</strong>
+                  <small id="standSubLabel">চালকের মর্জি ▾</small>
+                </span>
+              </button>
+              <button class="dock-tile" id="raceBtn">
+                <span class="tile-ico">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffcb1f" stroke-width="2"><path d="M5 3v18M5 4h13l-2.5 4.5L18 13H5"/><rect x="7" y="6" width="3" height="3" fill="#ffcb1f" stroke="none"/><rect x="12" y="9" width="3" height="3" fill="#ffcb1f" stroke="none"/></svg>
+                </span>
+                <span class="tile-text">
+                  <strong data-i18n="race">রেস</strong>
+                  <small data-i18n="todaysShow">আজকের শো</small>
+                </span>
+              </button>
+              <button class="dock-tile" id="garageBtn">
+                <span class="tile-ico">
+                  <svg viewBox="0 0 42 30" width="32" height="23">
+                    <circle cx="11" cy="23" r="5.2" fill="none" stroke="#cbd5e1" stroke-width="2.2"/>
+                    <circle cx="33" cy="23.5" r="4.4" fill="none" stroke="#cbd5e1" stroke-width="2.2"/>
+                    <rect x="4" y="14" width="16" height="7" rx="1.5" fill="#1d63db"/>
+                    <rect x="20" y="17" width="12" height="3.5" fill="#16a34a"/>
+                    <path d="M4 14 A9 9 0 0 1 20 14 Z" fill="#ff3fa4" stroke="#ffcb1f" stroke-width="1.3"/>
+                    <circle cx="11" cy="9.5" r="2.3" fill="#ffcb1f"/>
+                    <circle cx="26" cy="10" r="2.6" fill="#d89b6e"/>
+                    <rect x="24" y="12.5" width="4.2" height="5.5" fill="#f7efe0"/>
+                  </svg>
+                </span>
+                <span class="tile-text">
+                  <strong data-i18n="garage">গ্যারেজ</strong>
+                  <small id="garagePocketSub">৳৬৫০</small>
+                </span>
+              </button>
+              <button class="dock-tile" id="tasksBtn">
+                <span class="tile-ico">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffcb1f" stroke-width="2"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5h6M9 12l2 2 4-4"/></svg>
+                </span>
+                <span class="tile-text">
+                  <strong data-i18n="todaysTasks">আজকের কাজ</strong>
+                  <span class="task-dots" id="menuTaskDots"><i></i><i></i><i></i></span>
+                </span>
+              </button>
+            </div>
+            <button id="menuSubOpen" class="sub-link" data-i18n="subscribePrompt">নতুন গেম এলে খবর চান? সাবস্ক্রাইব করুন</button>
+          </div>
+        </div>
+
+        <footer class="home-foot">
+          <nav class="foot-links">
+            <button id="btnGuide" data-i18n="guide">গাইড</button> ·
+            <button id="btnDisclaimer" data-i18n="disclaimer">ডিসক্লেইমার</button> ·
+            <button id="btnCredits" data-i18n="credits">ক্রেডিট</button> ·
+            <button id="btnFeedback" data-i18n="feedback">মতামত</button> ·
+            <button id="btnLangToggle" data-i18n="switchLang">English</button>
+          </nav>
+          <div class="maker-badge">
+            <span class="maker-avatar">🛺</span>
+            <span class="maker-txt">Made for <strong>Baper Rasta</strong> ↗</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ===================== GAMEPLAY HUD ===================== -->
+      <section id="hud" class="screen hidden">
+        <!-- Top Left: National Loss, Combo, Passenger & Race Progress -->
+        <div class="hud-tl">
+          <div class="loss-badge" data-i18n="nationalLoss">জাতীয় ক্ষতি</div>
+          <div class="loss-value" id="hudLoss">৳০</div>
+          <div class="hud-chips">
+            <span id="hudCombo" class="chip chip-combo hidden">×2</span>
+            <span id="hudWrongWay" class="chip chip-wrong hidden" data-i18n="wrongWayBadge">উল্টা পথ ×১.৫</span>
+            <span id="blackoutChip" class="chip chip-blackout hidden">💡 লোডশেডিং ×২</span>
+            <span id="nearMissChip" class="chip chip-nearmiss hidden">⚡ ঘেঁষে গেল ×১</span>
+            <span id="hudPocket" class="chip chip-pocket">💵 ৳০</span>
+            <span id="hudFps" class="chip chip-fps hidden">60 FPS</span>
+          </div>
+
+          <!-- Passenger Active Card -->
+          <div id="hudPassenger" class="pax-card hidden">
+            <div class="pax-head">
+              <strong id="paxName">খালাম্মা</strong>
+              <span id="paxTimer" class="pax-timer">35s</span>
+            </div>
+            <div class="pax-meta">
+              <span id="paxFare">ভাড়া: ৳২৫</span>
+              <span id="paxHint">সবুজ দাগে নামান</span>
+            </div>
+          </div>
+
+          <!-- Race Progress Card -->
+          <div id="hudRace" class="race-hud hidden">
+            <div class="race-hud-top">
+              <strong id="hudRaceTitle">ডন বনাম মামা</strong>
+              <span id="hudRaceTime" class="mono-num">0.0s</span>
+            </div>
+            <div class="race-bar"><div id="hudRaceFill"></div></div>
+            <div id="hudShutterWrap" class="shutter-warn hidden">🚪 শাটার নামছে!</div>
+          </div>
+        </div>
+
+        <!-- Floating Area Sky Watermark (e.g., শাহবাগ) -->
+        <div id="areaBanner" class="area-banner hidden">শাহবাগ</div>
+
+        <!-- Top Center: Mob Alert, Blockade Alert, Dynamic Event Banner, Bus Behind Pill & Mama Bribe Hint -->
+        <div class="hud-tc">
+          <div id="mobAlert" class="mob-alert hidden"></div>
+          <div id="blockadeAlert" class="blockade-alert hidden">🚧 অবরোধ সামনে! র‍্যাম্প দিয়ে উড়ে যান!</div>
+          <div id="eventAlertBanner" class="event-alert-banner tone-gold hidden"></div>
+          <div id="busBehindPill" class="bus-behind-pill hidden">▲ বাস পেছনে!</div>
+          <div id="paxPickupPrompt" class="pax-pickup-prompt hidden"></div>
+          <div id="mamaGuide" class="mama-guide hidden"></div>
+          <div id="chargingBanner" class="charge-banner hidden" data-i18n="chargingNow">⚡ চার্জ হচ্ছে... (মেইন লাইন)</div>
+        </div>
+
+        <!-- Dramatic 1.25s Crash / Beatdown Cutscene Overlay -->
+        <div id="cutsceneBanner" class="cutscene-banner hidden">
+          <div id="cutsceneTitle" class="cutscene-title">কি একটা অবস্থা!</div>
+          <div id="cutsceneBursts" class="cutscene-bursts hidden">
+            <span class="comic-burst cb-1">ধপাস!</span>
+            <span class="comic-burst cb-2">ঠাস!</span>
+            <span class="comic-burst cb-3">ঢিসুম!</span>
+          </div>
+        </div>
+
+        <!-- Top Right: Battery, Minimap, Nav Pill & Quick Buttons -->
+        <div class="hud-tr">
+          <div class="batt-pill" id="battPill">
+            <div class="batt-fill" id="battBar"></div>
+            <span class="batt-label" id="battPercent">⚡ ১০০%</span>
+          </div>
+          <div class="minimap-wrap">
+            <canvas id="minimap" width="280" height="280"></canvas>
+          </div>
+          <div id="navHint" class="nav-hint">
+            <span id="navArrow" class="nav-arrow">➤</span>
+            <span id="navText">⚡ চার্জ ৮০ মি সামনে</span>
+          </div>
+          <div class="hud-actions">
+            <button id="hudPauseBtn" class="hud-circle" title="Pause (P)">⏸</button>
+            <button id="hudMuteBtn" class="hud-circle" title="Sound (M)">🔊</button>
+            <button id="hudRadioBtn" class="hud-circle hud-radio" title="Radio">📺</button>
+          </div>
+        </div>
+
+        <!-- Dismissible Controls Helper Overlay -->
+        <div id="controlsOverlay" class="controls-overlay">
+          <div class="ctl-title" data-i18n="controlsTitle">কীভাবে চালাবেন</div>
+          <div class="wasd-grid">
+            <div></div>
+            <div class="kcap"><strong>W</strong><small data-i18n="go">চালান</small></div>
+            <div></div>
+            <div class="kcap"><strong>A</strong><small data-i18n="left">বামে</small></div>
+            <div class="kcap"><strong>S</strong><small data-i18n="brake">ব্রেক</small></div>
+            <div class="kcap"><strong>D</strong><small data-i18n="right">ডানে</small></div>
+          </div>
+          <div class="ctl-list">
+            <div><kbd>Space</kbd><kbd>Shift</kbd> <span data-i18n="boostHelp">টান দেন: জোরে, চার্জ বেশি যায়</span></div>
+            <div class="ctl-cols">
+              <span><kbd>H</kbd> <span data-i18n="horn">হর্ন</span></span>
+              <span><kbd>B</kbd> <span data-i18n="bomb">শব্দবোমা</span></span>
+              <span><kbd>C</kbd> <span data-i18n="camera">ক্যামেরা</span></span>
+              <span><kbd>V</kbd> <span data-i18n="rearView">পেছনে দেখুন</span></span>
+              <span><kbd>M</kbd> <span data-i18n="sound">শব্দ</span></span>
+              <span><kbd>P</kbd><kbd>Esc</kbd> <span data-i18n="pause">থামান</span></span>
+            </div>
+            <div><kbd>মাউস</kbd> <span data-i18n="mouseDrag">চেপে টানুন: চারপাশ দেখুন</span></div>
+          </div>
+          <div class="ctl-foot" data-i18n="pressQAgain">লুকাতে/দেখতে ? চাপুন</div>
+        </div>
+
+        <!-- Floating Score Popups & Voice Meme Toast -->
+        <div id="floaters" class="floaters"></div>
+        <div id="dialogue" class="dialogue-toast hidden"></div>
+
+        <!-- Mobile Touch Controls -->
+        <div id="touchControls" class="touch-controls">
+          <div class="touch-left">
+            <button id="tcLeft" class="tc-btn">◀</button>
+            <button id="tcRight" class="tc-btn">▶</button>
+          </div>
+          <div class="touch-right">
+            <div class="touch-mini">
+              <button id="tcHorn" class="tc-btn tc-sm">📢</button>
+              <button id="tcBomb" class="tc-btn tc-sm">💣</button>
+            </div>
+            <div class="touch-pedals">
+              <button id="tcBrake" class="tc-btn tc-brake">ব্রেক</button>
+              <button id="tcBoost" class="tc-btn tc-boost">⚡ টান</button>
+              <button id="tcGas" class="tc-btn tc-gas">চালান</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom TV Live Breaking News Ticker -->
+        <div id="ticker" class="news-ticker">
+          <div class="ticker-tag" id="tickerTag">● সর্বশেষ</div>
+          <div class="ticker-track">
+            <div class="ticker-scroll" id="tickerScroll"></div>
+          </div>
+          <div class="ticker-right">
+            <span class="quiet-tag">◆ <span data-i18n="quietZone">নীরব এলাকা</span></span>
+            <span class="brand-tag">BaperRasta.com</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== GARAGE 3D SHOWROOM ===================== -->
+      <section id="garage" class="screen hidden">
+        <div class="garage-left">
+          <div class="crt-radio">
+            <button id="garageRadioPlay" class="crt-screen" title="Play / Pause Radio">▶</button>
+            <div class="crt-info">
+              <strong id="garageTrackTitle">আজ শনিবার</strong>
+              <small id="garageTrackArtist">রূপা · ক্যাসেট টেপ</small>
+            </div>
+            <button id="garageRadioNext" class="crt-next" title="Next track">⏭</button>
+          </div>
+          <div id="garagePlateHint" class="plate-hint">⚠ লগইন করলে আপনার অটো পাবে দেশি মেট্রো প্লেট</div>
+          <div class="drag-hint" data-i18n="dragToTurn">↔ ঘুরিয়ে দেখুন</div>
+          <button id="garageToggleDrawer" class="just-music-btn">❯ <span data-i18n="justMusic">শুধু গান</span></button>
+        </div>
+
+        <aside id="garageDrawer" class="garage-drawer">
+          <div class="pennant-bar"></div>
+          <div class="garage-head">
+            <button id="garageBack" class="g-circle">‹</button>
+            <h2 class="g-title">🛺 <span data-i18n="garageTitle">গ্যারেজ</span></h2>
+            <button id="garageMute" class="g-circle">🔊</button>
+            <div class="pocket-pill">৳ <span data-i18n="pocket">পকেট</span> <strong id="garagePocketVal">৳৬৫০</strong></div>
+          </div>
+
+          <div class="garage-tabs" id="garageTabs">
+            <button data-cat="board" class="active">🪧 <span data-i18n="tabBoard">বোর্ড</span></button>
+            <button data-cat="hood">☂ <span data-i18n="tabHood">হুড</span></button>
+            <button data-cat="lights">💡 <span data-i18n="tabLights">আলো</span></button>
+            <button data-cat="sticker">🏷 <span data-i18n="tabSticker">স্টিকার</span></button>
+            <button data-cat="parts">🔋 <span data-i18n="tabParts">পার্টস</span></button>
+          </div>
+
+          <div id="customNameWrap" class="custom-name-wrap hidden">
+            <input id="customBoardInput" type="text" maxlength="16" placeholder="আপনার নাম লিখুন..." />
+          </div>
+
+          <div class="garage-grid" id="garageGrid"></div>
+
+          <div class="garage-footer">
+            <div id="garagePartsStats" class="parts-stats hidden"></div>
+            <p id="garageItemNote" class="g-note"></p>
+            <p id="garageItemSubNote" class="g-subnote"></p>
+            <button id="garageActionBtn" class="g-action-btn">অটোতে লাগানো ✓</button>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ===================== PAUSE OVERLAY (চা-বিরতি) ===================== -->
+      <div id="pause" class="modal-backdrop hidden">
+        <div class="rickshaw-card pause-card">
+          <div class="pennant-bar"></div>
+          <div class="pause-grid">
+            <div class="pause-left">
+              <h2 class="card-title-3d" data-i18n="pauseTitle">চা-বিরতি</h2>
+              <p class="muted" data-i18n="pauseSub">জ্যাম তো আর পালাচ্ছে না।</p>
+              <button id="pauseResume" class="play-cta compact" data-i18n="resume">চালিয়ে যান</button>
+              <div class="pause-keys">
+                <span><kbd>W</kbd><kbd>↑</kbd> <span data-i18n="go">চালান</span></span>
+                <span><kbd>S</kbd><kbd>↓</kbd> <span data-i18n="brake">ব্রেক</span></span>
+                <span><kbd>A</kbd><kbd>D</kbd> ঘোরান</span>
+                <span><kbd>Space</kbd> টান দেন</span>
+                <span><kbd>H</kbd> <span data-i18n="horn">হর্ন</span></span>
+                <span><kbd>B</kbd> <span data-i18n="bomb">শব্দবোমা</span></span>
+                <span><kbd>C</kbd> <span data-i18n="camera">ক্যামেরা</span></span>
+                <span><kbd>V</kbd> <span data-i18n="rearView">পেছনে দেখুন</span></span>
+              </div>
+              <button id="pauseHome" class="pill-btn-outline">🏠 <span data-i18n="home">হোম</span></button>
+            </div>
+            <div class="pause-right">
+              <details class="pause-box" open>
+                <summary>📋 <span data-i18n="todaysTasks">আজকের কাজ</span></summary>
+                <div id="pauseTasksList" class="mini-tasks"></div>
+              </details>
+              <button id="pauseSoundToggle" class="pause-row-btn">
+                <span>🔊 <span data-i18n="sound">শব্দ</span></span>
+                <strong id="pauseSoundVal">চালু</strong>
+              </button>
+              <button id="pauseRadioOpen" class="pause-row-btn">
+                <span>📺 <span data-i18n="radio">রেডিও</span></span>
+                <span id="pauseRadioName">গান বাছুন ›</span>
+              </button>
+              <div class="seg-row">
+                <span class="seg-ico">🎥</span>
+                <div class="seg-group" id="pauseCamSeg">
+                  <button data-cam="mid" data-i18n="camMid">মাঝে</button>
+                  <button data-cam="far" data-i18n="camFar">দূরে</button>
+                  <button data-cam="fpv" data-i18n="camFpv">চালকের চোখে</button>
+                </div>
+              </div>
+              <button id="pauseFeedbackOpen" class="pause-row-btn">
+                <span>💬 <span data-i18n="feedback">মতামত দিন</span></span>
+                <span>›</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== GAME OVER NEWSPAPER (দৈনিক যানজট) ===================== -->
+      <div id="newspaper" class="modal-backdrop hidden">
+        <article class="newsprint-sheet">
+          <header class="paper-masthead">
+            <div class="paper-ear">
+              <small data-i18n="aqiLabel">বায়ুমান</small>
+              <strong class="red-ink" data-i18n="aqiVal">অস্বাস্থ্যকর</strong>
+            </div>
+            <div class="paper-brand">
+              <h2 data-i18n="paperName">দৈনিক যানজট</h2>
+            </div>
+            <div class="paper-ear">
+              <small data-i18n="gasLabel">সিলিন্ডার</small>
+              <strong class="red-ink" data-i18n="gasVal">দাম জানি না</strong>
+            </div>
+          </header>
+          <div class="paper-subbar">
+            <span id="paperDate"></span>
+            <span data-i18n="paperMotto">জ্যামে আটকে থাকা মানুষের কণ্ঠস্বর</span>
+            <span data-i18n="paperPrice">মূল্য: ১০ টাকা</span>
+          </div>
+          <div class="paper-kicker">■ <span data-i18n="topStory">শীর্ষ সংবাদ</span></div>
+          <h3 id="paperHeadline" class="paper-headline">উত্তেজিত জনতার হাতে অটো ধোলাই, ভিডিও ভাইরাল</h3>
+
+          <div class="paper-cols">
+            <div class="paper-photo-col">
+              <div class="crash-photo-box">
+                <img id="crashPhoto" alt="Crash scene" />
+                <div class="comic-bubble b1">ধপাস!</div>
+                <div class="comic-bubble b2">ধুম!</div>
+                <div class="comic-bubble b3">টিসুম!</div>
+                <div class="loss-stamp">
+                  <small id="stampLabel">জাতীয় ক্ষতি</small>
+                  <strong id="stampValue">৳৬০০</strong>
+                </div>
+              </div>
+              <p class="photo-caption" data-i18n="photoCaption">
+                ঘটনাস্থলের ছবি তুলেছেন একজন পথচারী, যিনি সাহায্য না করে ভিডিও করছিলেন
+              </p>
+            </div>
+            <div class="paper-story-col">
+              <div class="budget-cutout">
+                <span class="cutout-tag" data-i18n="withThisMoney">এই টাকায় হতো</span>
+                <span class="scissor">✂</span>
+                <h4 id="satireTitle">গাজীপুর বিআরটির ০.৪ মিলিমিটার</h4>
+                <p id="satireSub"></p>
+              </div>
+              <blockquote class="witness-quote">
+                <p id="witnessText">“আম-কমলা কই গেল, কেউ জানে না।”</p>
+                <cite id="witnessAuthor">— ফল বিক্রেতা</cite>
+              </blockquote>
+              <p id="paperArticle" class="paper-body"></p>
+            </div>
+          </div>
+
+          <div class="paper-foot-note">
+            ক্ষতিগ্রস্তদের জন্য বিশেষ বরাদ্দ ঘোষণা করা হয়েছে। বরাদ্দের বড় অংশ খরচ হবে ঘোষণার অনুষ্ঠানে।
+          </div>
+
+          <div class="paper-actions">
+            <button id="paperRetry" class="play-cta compact" data-i18n="playAgain">আবার চালান</button>
+            <button id="paperHome" class="paper-btn">🏠 <span data-i18n="home">হোম</span></button>
+            <button id="paperShare" class="paper-btn">⤴ <span data-i18n="share">শেয়ার</span></button>
+            <span id="paperRecordBadge" class="record-badge hidden"></span>
+          </div>
+          <div class="paper-promo-bar">
+            <button id="paperWantedLink" class="paper-promo-link"></button> ·
+            <button id="paperSubLink" class="paper-promo-link" data-i18n="subscribePrompt">নতুন গেম এলে খবর চান? সাবস্ক্রাইব করুন</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- ===================== STAND PICKER MODAL ===================== -->
+      <div id="placePick" class="modal-backdrop hidden">
+        <div class="rickshaw-card modal-wide">
+          <div class="pennant-bar"></div>
+          <div class="modal-head">
+            <h2 class="card-title-3d" data-i18n="whereToStart">কোথা থেকে শুরু?</h2>
+            <button class="close-x" data-close="placePick">✕</button>
+          </div>
+          <div class="city-tabs">
+            <button class="city-tab active">🏙️ <span data-i18n="dhaka">ঢাকা</span></button>
+            <button class="city-tab locked" disabled>⚓ <span data-i18n="chattogram">চট্টগ্রাম</span> 🔒</button>
+          </div>
+          <div class="stand-layout">
+            <div class="dhaka-map-box">
+              <svg viewBox="0 0 280 390" class="dhaka-svg" id="dhakaSvg">
+                <!-- Background grid -->
+                <defs>
+                  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+                  </pattern>
+                </defs>
+                <rect width="280" height="390" fill="#103128" />
+                <rect width="280" height="390" fill="url(#grid)" />
+                <!-- Turag & Buriganga Rivers -->
+                <path d="M 62 0 C 58 95, 76 185, 86 250 C 98 310, 175 340, 248 390" fill="none" stroke="#1e7ec8" stroke-width="11" stroke-linecap="round" />
+                <text x="54" y="138" fill="#6cc0ff" font-size="11" transform="rotate(-84 54 138)">তুরাগ</text>
+                <text x="98" y="344" fill="#6cc0ff" font-size="11">বুড়িগঙ্গা</text>
+                <!-- MRT-6 Metro Rail Line (Pink) -->
+                <path d="M 118 22 L 112 66 L 118 162 L 162 294 L 192 320" fill="none" stroke="#ff3fa4" stroke-width="5" stroke-linecap="round" />
+                <path d="M 118 22 L 136 4" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-dasharray="4 4" />
+                <!-- Compass -->
+                <circle cx="246" cy="34" r="14" fill="rgba(0,0,0,0.35)" stroke="rgba(255,255,255,0.2)" />
+                <path d="M 246 25 L 251 39 L 246 36 L 241 39 Z" fill="#ff3fa4" />
+                <text x="246" y="60" text-anchor="middle" fill="#a8c4ba" font-size="10">উত্তর</text>
+                <text x="14" y="376" fill="rgba(255,255,255,0.12)" font-size="28" font-weight="800">ঢাকা</text>
+                <!-- Interactive Stand Pins injected by JS -->
+                <g id="dhakaMapPins"></g>
+              </svg>
+            </div>
+            <div class="stand-list" id="standList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== RACES MODAL (আজকের শো) ===================== -->
+      <div id="races" class="modal-backdrop hidden">
+        <div class="races-overlay">
+          <div class="pennant-bar"></div>
+          <button class="close-x floating-x" data-close="races">✕</button>
+          <div class="races-head">
+            <h2 class="card-title-3d large" data-i18n="todaysShow">আজকের শো</h2>
+            <p class="muted" data-i18n="racesSub">টিকিট লাগবে না, সিট বেল্টও না</p>
+            <button id="raceBoardOpen" class="weekly-board-btn">🏆 <span data-i18n="weeklyBoard">সপ্তাহের বোর্ড</span></button>
+          </div>
+          <div class="races-cards" id="racesCards"></div>
+        </div>
+      </div>
+
+      <!-- ===================== SETTINGS MODAL ===================== -->
+      <div id="settings" class="modal-backdrop hidden">
+        <div class="rickshaw-card modal-narrow">
+          <div class="pennant-bar"></div>
+          <div class="modal-head">
+            <h2 class="card-title-3d" data-i18n="settingsTitle">সেটিংস</h2>
+            <button class="close-x" data-close="settings">✕</button>
+          </div>
+          <div class="settings-body">
+            <button id="setSoundBtn" class="big-toggle-btn">
+              <strong data-i18n="sound">শব্দ</strong>
+              <span id="setSoundLabel">চালু</span>
+            </button>
+            <div class="set-group">
+              <label>🎥 <span data-i18n="camera">ক্যামেরা</span></label>
+              <div class="seg-group" id="setCamSeg">
+                <button data-cam="mid" data-i18n="camMid">মাঝে</button>
+                <button data-cam="far" data-i18n="camFar">দূরে</button>
+                <button data-cam="fpv" data-i18n="camFpv">চালকের চোখে</button>
+              </div>
+            </div>
+            <div class="set-group">
+              <label>☀ <span data-i18n="timeOfDay">সময়</span></label>
+              <div class="seg-group" id="setTimeSeg">
+                <button data-time="auto" data-i18n="auto">মর্জি</button>
+                <button data-time="morning" data-i18n="morning">সকাল</button>
+                <button data-time="afternoon" data-i18n="afternoon">বিকেল</button>
+                <button data-time="evening" data-i18n="evening">সন্ধ্যা</button>
+                <button data-time="night" data-i18n="night">রাত</button>
+              </div>
+            </div>
+            <div class="set-group">
+              <label>☁ <span data-i18n="weather">আবহাওয়া</span></label>
+              <div class="seg-group" id="setWeatherSeg">
+                <button data-weather="auto">🎲 <span data-i18n="auto">মর্জি</span></button>
+                <button data-weather="sunny">☀ <span data-i18n="sunny">রোদ</span></button>
+                <button data-weather="fog">🌫 <span data-i18n="fog">কুয়াশা</span></button>
+                <button data-weather="rain">🌧 <span data-i18n="rain">বৃষ্টি</span></button>
+              </div>
+            </div>
+            <div class="set-group">
+              <label>⚡ <span data-i18n="graphics">গ্রাফিক্স কোয়ালিটি</span></label>
+              <div class="seg-group" id="setQualitySeg">
+                <button data-quality="auto" data-i18n="qAuto">অটো</button>
+                <button data-quality="potato" data-i18n="qPotato">আলু পিসি</button>
+                <button data-quality="low" data-i18n="qLow">লো</button>
+                <button data-quality="medium" data-i18n="qMedium">মিডিয়াম</button>
+                <button data-quality="high" data-i18n="qHigh">হাই</button>
+              </div>
+            </div>
+            <button id="setFpsBtn" class="pause-row-btn">
+              <span>📊 <span data-i18n="showFps">FPS দেখান</span></span>
+              <strong id="setFpsVal">বন্ধ</strong>
+            </button>
+            <div class="set-group">
+              <label>🌐 <span data-i18n="language">ভাষা</span></label>
+              <div class="seg-group" id="setLangSeg">
+                <button data-lang="bn">বাংলা</button>
+                <button data-lang="en">English</button>
+              </div>
+            </div>
+            <button id="setFeedbackOpen" class="pause-row-btn">
+              <span>💬 <span data-i18n="feedback">মতামত দিন</span></span>
+              <span>›</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== MOST WANTED MODAL ===================== -->
+      <div id="wanted" class="modal-backdrop hidden">
+        <div class="newsprint-modal">
+          <button class="close-x dark-x" data-close="wanted">✕</button>
+          <h2 class="wanted-title" data-i18n="wantedTitle">মোস্ট ওয়ান্টেড</h2>
+          <p class="wanted-sub" data-i18n="wantedSub">সবচেয়ে বেশি জাতীয় ক্ষতি করা চালক। ধরিয়ে দিলে পুরস্কার: এক কাপ চা।</p>
+          <div class="wanted-tabs" id="wantedTabs">
+            <button data-tab="week" class="active" data-i18n="thisWeek">এই সপ্তাহ</button>
+            <button data-tab="month" data-i18n="thisMonth">এই মাস</button>
+            <button data-tab="hall" data-i18n="hallOfFame">দাগী তালিকা</button>
+          </div>
+          <div class="wanted-list" id="wantedList"></div>
+          <p class="wanted-foot">যেকোনো নামের ওপর ক্লিক করলে তার <strong>হুলিয়া (পোস্টার)</strong> দেখতে পাবেন!</p>
+        </div>
+      </div>
+
+      <!-- ===================== DAGI MUGSHOT POSTER MODAL (হুলিয়া) ===================== -->
+      <div id="dagi" class="modal-backdrop siren-backdrop hidden">
+        <div class="dagi-wrap">
+          <h2 class="dagi-header" data-i18n="huliaTitle">হুলিয়া</h2>
+          <canvas id="dagiCanvas" width="640" height="800" class="dagi-poster"></canvas>
+          <div class="dagi-actions">
+            <button id="dagiDownload" class="play-cta compact" data-i18n="downloadImg">ছবি নামান</button>
+            <button class="pill-btn-outline" data-close="dagi" data-i18n="close">বন্ধ করুন</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== TODAY'S TASKS MODAL ===================== -->
+      <div id="tasksModal" class="modal-backdrop hidden">
+        <div class="rickshaw-card modal-narrow">
+          <div class="pennant-bar"></div>
+          <div class="modal-head">
+            <h2 class="card-title-3d" data-i18n="todaysTasks">আজকের কাজ</h2>
+            <button class="close-x" data-close="tasksModal">✕</button>
+          </div>
+          <p class="muted small-pad" data-i18n="tasksSub">দিনে ৩টি কাজ। শেষ করলেই টাকা সরাসরি আপনার পকেটে।</p>
+          <div id="tasksList" class="tasks-list"></div>
+          <div id="tasksResetTimer" class="tasks-timer"></div>
+        </div>
+      </div>
+
+      <!-- ===================== RADIO MODAL ===================== -->
+      <div id="radioModal" class="modal-backdrop hidden">
+        <div class="rickshaw-card modal-narrow">
+          <div class="pennant-bar"></div>
+          <div class="modal-head">
+            <h2 class="card-title-3d">📺 <span data-i18n="radio">রেডিও</span></h2>
+            <button class="close-x" data-close="radioModal">✕</button>
+          </div>
+          <div class="radio-stations" id="radioStations"></div>
+          <div class="radio-tracks" id="radioTracks"></div>
+        </div>
+      </div>
+
+      <!-- ===================== DRIVER LOGIN / PLATE MODAL ===================== -->
+      <div id="acctModal" class="modal-backdrop hidden">
+        <div class="rickshaw-card modal-narrow">
+          <div class="pennant-bar"></div>
+          <div class="modal-head">
+            <h2 class="card-title-3d" data-i18n="loginTitle">চালকের কাগজপত্র</h2>
+            <button class="close-x" data-close="acctModal">✕</button>
+          </div>
+          <div class="plate-preview">
+            <small>দেশি মেট্রো - খ</small>
+            <strong id="platePreviewNum">??-????</strong>
+          </div>
+          <p class="muted small-pad" data-i18n="loginDesc"></p>
+          <div class="form-stack">
+            <input id="driverNameInput" type="text" maxlength="20" placeholder="যেমন: রাস্তার মালিক, ব্রেকফেল..." />
+            <button id="saveDriverBtn" class="play-cta compact" data-i18n="saveDriver">লাইসেন্স বানান</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== SUBSCRIBE MODAL ===================== -->
+      <div id="subModal" class="modal-backdrop hidden">
+        <div class="newsprint-modal modal-narrow">
+          <button class="close-x dark-x" data-close="subModal">✕</button>
+          <h2 class="wanted-title" data-i18n="subTitle">দৈনিক যানজট নিউজলেটার</h2>
+          <p class="wanted-sub" data-i18n="subDesc"></p>
+          <div class="form-stack">
+            <input id="subEmailInput" type="email" placeholder="you@example.com" class="news-input" />
+            <button id="subSubmitBtn" class="play-cta compact" data-i18n="subBtn">সাবস্ক্রাইব করুন</button>
+            <p id="subFeedback" class="sub-fb"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== WEEKLY RACE BOARD MODAL ===================== -->
+      <div id="raceBoardModal" class="modal-backdrop hidden">
+        <div class="rickshaw-card modal-narrow">
+          <div class="pennant-bar"></div>
+          <div class="modal-head">
+            <h2 class="card-title-3d">🏆 <span data-i18n="weeklyBoard">সপ্তাহের বোর্ড</span></h2>
+            <button class="close-x" data-close="raceBoardModal">✕</button>
+          </div>
+          <div id="raceBoardList" class="tasks-list"></div>
+        </div>
+      </div>
+
+      <!-- ===================== FEEDBACK MODAL ===================== -->
+      <div id="feedbackModal" class="modal-backdrop hidden">
+        <div class="rickshaw-card modal-narrow">
+          <div class="pennant-bar"></div>
+          <div class="modal-head">
+            <h2 class="card-title-3d">💬 <span data-i18n="feedback">মতামত দিন</span></h2>
+            <button class="close-x" data-close="feedbackModal">✕</button>
+          </div>
+          <div class="form-stack">
+            <textarea id="feedbackInput" rows="4" class="fb-textarea" placeholder="আপনার মতামত, বাগ রিপোর্ট বা নতুন আইডিয়া লিখুন..."></textarea>
+            <button id="feedbackSubmitBtn" class="play-cta compact">পাঠান</button>
+            <p id="feedbackStatus" class="sub-fb" style="color:#82f5aa"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== INFO MODAL (Guide / Disclaimer / Credits) ===================== -->
+      <div id="infoModal" class="modal-backdrop hidden">
+        <div class="newsprint-modal">
+          <button class="close-x dark-x" data-close="infoModal">✕</button>
+          <h2 id="infoTitle" class="wanted-title"></h2>
+          <div id="infoBody" class="info-body"></div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
