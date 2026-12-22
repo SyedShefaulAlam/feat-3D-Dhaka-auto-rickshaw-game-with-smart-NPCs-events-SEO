@@ -567,7 +567,8 @@ kbd {
   color: rgba(247, 239, 224, 0.8);
   pointer-events: auto;
 }
-.foot-links button {
+.foot-links button,
+.foot-links a {
   background: none;
   border: none;
   color: rgba(247, 239, 224, 0.88);
@@ -575,17 +576,26 @@ kbd {
   font-size: 12.5px;
   text-decoration: underline dotted;
 }
-.foot-links button:hover { color: var(--hood); }
+.foot-links button:hover,
+.foot-links a:hover { color: var(--hood); }
 
 .maker-badge {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: rgba(16, 15, 14, 0.78);
-  padding: 4px 12px 7px;
+  background: rgba(16, 15, 14, 0.82);
+  color: var(--paper);
+  text-decoration: none;
+  padding: 5px 12px 7px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: border-color 0.15s, transform 0.12s;
+}
+.maker-badge:hover {
+  border-color: var(--hood);
+  color: var(--hood);
+  transform: translateY(-1px);
 }
 .maker-badge::after {
   content: "";
@@ -2398,35 +2408,243 @@ kbd {
 }
 
 /* ================= RESPONSIVE MOBILE BREAKPOINTS ================= */
+@media (pointer: coarse), (max-width: 780px) {
+  /* Hide desktop keyboard grids & bouquets on phone touch screens */
+  .key-pills-row,
+  .rollover-note,
+  .pause-keys {
+    display: none;
+  }
+}
+
 @media (max-width: 780px) {
-  .rules-grid { grid-template-columns: 1fr; }
+  .rules-grid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .rules-card[open] {
+    max-height: 36dvh;
+    overflow-y: auto;
+  }
+  .rules-bouquet {
+    display: none;
+  }
+
   .dock-tiles { grid-template-columns: 1fr 1fr; }
-  .pause-grid { grid-template-columns: 1fr; }
+  .pause-grid {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+    gap: 10px;
+    padding: 10px 14px 16px;
+  }
   .stand-layout { grid-template-columns: 1fr; }
-  .dhaka-map-box { max-width: 260px; margin: 0 auto; }
-  .races-cards { grid-template-columns: 1fr; }
-  .paper-cols { grid-template-columns: 1fr; }
+  .dhaka-map-box { max-width: 240px; margin: 0 auto; }
+  .races-cards { grid-template-columns: 1fr; padding: 8px 12px; gap: 12px; }
+  .paper-cols { grid-template-columns: 1fr; gap: 10px; }
   .paper-masthead { grid-template-columns: 1fr; }
   .paper-ear { display: none; }
-  .minimap-wrap { width: 96px; height: 96px; }
   .ticker-right .quiet-tag { display: none; }
+
+  /* Mobile Garage Layout */
   #garage { flex-direction: column; }
-  .garage-drawer { width: 100%; height: 54%; border-left: none; border-top: 3px solid var(--led-pink); }
+  .garage-left { padding: 8px 10px; }
+  .garage-drawer {
+    width: 100%;
+    height: 52%;
+    border-left: none;
+    border-top: 3px solid var(--led-pink);
+  }
+  .crt-radio { padding: 6px 8px; gap: 7px; max-width: 100%; }
+  .crt-screen { width: 44px; height: 32px; font-size: 14px; }
+  .crt-info { min-width: 0; }
+  .crt-info strong { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
+  .crt-info small { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
+  .plate-hint { font-size: 10.5px; padding: 4px 8px; margin-top: 5px; max-width: 100%; }
+  .drag-hint { bottom: 8px; font-size: 11px; padding: 4px 12px; }
+  .just-music-btn { bottom: 8px; right: 6px; padding: 5px 10px; font-size: 11px; border-right: 2px solid var(--hood); border-radius: 10px; }
+
+  /* Fix modal overflow & horizontal scrollbars on narrow viewports */
+  .modal-backdrop { padding: 8px; }
+  .rickshaw-card,
+  .modal-narrow,
+  .modal-wide,
+  .newsprint-sheet,
+  .newsprint-modal,
+  .races-overlay {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 16px);
+  }
+  .newsprint-sheet,
+  .newsprint-modal {
+    padding: 12px 12px 14px;
+    overflow-x: hidden;
+  }
+
+  /* Compact HUD top-left & top-right so gameplay center & top alerts never collide! */
+  #hud { padding: max(8px, env(safe-area-inset-top)) 8px calc(var(--band) + 8px); }
+  .hud-tl { top: max(8px, env(safe-area-inset-top)); left: 8px; gap: 3px; max-width: 58vw; }
+  .loss-badge { font-size: 10px; padding: 1px 8px; }
+  .loss-value { font-size: clamp(22px, 6.2vw, 28px); }
+  .hud-chips { gap: 4px; }
+  .chip { font-size: 10px; padding: 2px 7px; }
+  .pax-card, .race-hud { min-width: 0; width: 175px; max-width: 54vw; padding: 5px 8px; margin-top: 3px; }
+  .pax-head, .race-hud-top { font-size: 12px; gap: 6px; }
+  .pax-timer, .mono-num { font-size: 12.5px; }
+  .pax-meta { font-size: 10.5px; }
+
+  .hud-tr { top: max(8px, env(safe-area-inset-top)); right: 8px; gap: 5px; }
+  .batt-pill { width: 78px; height: 22px; border-width: 1.5px; }
+  .batt-label { font-size: 11px; }
+  .minimap-wrap { width: 74px; height: 74px; border-width: 2px; }
+  .nav-hint { font-size: 10.5px; padding: 3px 8px; max-width: 155px; overflow: hidden; text-overflow: ellipsis; }
+  .hud-actions { gap: 5px; }
+  .hud-circle { width: 32px; height: 32px; font-size: 13px; }
+
+  /* Place .hud-tc cleanly below .hud-tr bottom action icons so nothing overlaps! */
+  .hud-tc {
+    top: calc(max(8px, env(safe-area-inset-top)) + 176px);
+    width: calc(100vw - 16px);
+    max-width: 360px;
+    gap: 4px;
+    pointer-events: none;
+  }
+  .mob-alert,
+  .mama-guide,
+  .charge-banner,
+  .blockade-alert,
+  .bus-behind-pill,
+  .pax-pickup-prompt,
+  .event-alert-banner {
+    font-size: 11px;
+    padding: 4px 10px;
+    max-width: 92vw;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-radius: 999px;
+  }
+  /* Prevent lower-priority pickup prompt from piling on when an urgent alert is showing */
+  #mobAlert:not(.hidden) ~ #paxPickupPrompt,
+  #blockadeAlert:not(.hidden) ~ #paxPickupPrompt,
+  #eventAlertBanner:not(.hidden) ~ #paxPickupPrompt {
+    display: none;
+  }
+
+  /* Floaters, Area Banner, Cutscene & Dialogue well-proportioned above touch controls */
+  .floater-item { font-size: clamp(20px, 5.5vw, 24px); }
+  .area-banner { font-size: clamp(24px, 7.2vw, 38px); top: 28%; }
+  .cutscene-title { font-size: clamp(26px, 7.5vw, 44px); -webkit-text-stroke: 2px #15110e; }
+  .comic-burst { font-size: 20px; padding: 7px 12px; }
+  .dialogue-toast {
+    bottom: calc(var(--band) + 124px);
+    font-size: 12px;
+    padding: 5px 12px;
+    max-width: 88vw;
+    line-height: 1.3;
+  }
 }
 
 @media (max-width: 600px) {
-  #menu { padding: max(8px, env(safe-area-inset-top)) 10px max(8px, env(safe-area-inset-bottom)); }
+  #menu { padding: max(6px, env(safe-area-inset-top)) 10px max(6px, env(safe-area-inset-bottom)); }
   .social-row { gap: 5px; }
-  .icon-circle { width: 31px; height: 31px; font-size: 13px; }
-  .top-right { gap: 6px; }
-  .acct-pill { padding: 6px 10px; font-size: 12px; }
+  .icon-circle { width: 30px; height: 30px; font-size: 13px; }
+  .top-right { gap: 5px; }
+  .acct-pill { padding: 5px 9px; font-size: 12px; }
   #acctLabel { display: none; }
-  .no-papers-tag { font-size: 9px; padding: 1px 5px; right: -4px; bottom: -9px; white-space: nowrap; }
-  .gear-btn { width: 32px; height: 32px; font-size: 16px; }
-  .wanted-btn { padding: 6px 10px; font-size: 12.5px; white-space: nowrap; }
-  .play-cta { padding: 12px 20px; font-size: 20px; }
-  .dock-tile { padding: 9px 10px; gap: 8px; background-color: rgba(14, 18, 17, 0.92); color: var(--paper); border: 1.5px solid rgba(255, 255, 255, 0.22); }
-  .home-foot { flex-wrap: wrap; justify-content: center; gap: 6px; font-size: 11.5px; }
-  .hud-tc { max-width: 72vw; }
-  .event-alert-banner { font-size: 12px; padding: 5px 11px; }
+  .no-papers-tag { font-size: 9px; padding: 1px 5px; right: -4px; bottom: -8px; white-space: nowrap; }
+  .gear-btn { width: 31px; height: 31px; font-size: 15px; }
+  .wanted-btn { padding: 5px 10px; font-size: 12px; white-space: nowrap; }
+  .dagi-dot { top: -3px; right: -3px; width: 9px; height: 9px; }
+
+  .home-center { gap: 6px; }
+  .garland-strip { width: min(280px, 78vw); height: 18px; background-size: 96px 18px; }
+  .hero-logo { font-size: clamp(32px, 9.5vw, 44px); }
+  .hero-sub { font-size: 11px; letter-spacing: 1.4px; }
+  .hero-tagline { font-size: clamp(17px, 4.8vw, 22px); margin-top: 2px; }
+  .hero-subline { font-size: clamp(11.5px, 3.3vw, 13.5px); }
+
+  .rules-summary { padding: 7px 12px; font-size: 13px; gap: 8px; }
+  .best-loss-chip { font-size: 12px; }
+  .rule-item { gap: 8px; }
+  .rule-ico { width: 28px; height: 28px; font-size: 13px; }
+  .rule-item strong { font-size: 12.5px; }
+  .rule-item p { font-size: 11px; line-height: 1.28; }
+
+  .play-cta { padding: 10px 18px; font-size: 18px; border-radius: 13px; }
+  .dock-tiles { gap: 7px; }
+  .dock-tile { padding: 7px 9px; gap: 7px; background-color: rgba(14, 18, 17, 0.92); color: var(--paper); border: 1.5px solid rgba(255, 255, 255, 0.22); }
+  .tile-text strong { font-size: 13px; }
+  .tile-text small { font-size: 10.5px; }
+  .sub-link { font-size: 11.5px; }
+  .home-foot { flex-wrap: wrap; justify-content: center; gap: 5px; font-size: 11px; }
+  .foot-links button, .foot-links a { font-size: 11px; }
+  .maker-badge { font-size: 11px; padding: 4px 10px 6px; }
+
+  /* Compact Modals, Newspaper & Garage on small phones */
+  .card-title-3d { font-size: 21px; }
+  .card-title-3d.large { font-size: 28px; }
+  .paper-brand h2 { font-size: 28px; }
+  .paper-subbar { font-size: 10.5px; flex-wrap: wrap; }
+  .paper-headline { font-size: 18.5px; margin: 4px 0 8px; }
+  .loss-stamp strong { font-size: 19px; }
+  .budget-cutout h4 { font-size: 16px; }
+  .paper-actions { gap: 8px; }
+  .paper-btn { padding: 8px 12px; font-size: 13px; }
+
+  .garage-head { padding: 7px 10px; gap: 6px; }
+  .g-title { font-size: 18px; }
+  .g-circle { width: 30px; height: 30px; font-size: 15px; }
+  .pocket-pill { padding: 4px 9px; font-size: 11.5px; }
+  .garage-tabs { gap: 4px; padding: 0 8px 7px; }
+  .garage-tabs button { font-size: 10.5px; padding: 5px 2px; white-space: nowrap; }
+  .garage-grid { gap: 7px; padding: 4px 8px 8px; }
+  .g-card { padding: 6px; gap: 4px; }
+  .g-card-name { font-size: 11.5px; }
+  .g-price, .g-badge-on { font-size: 10.5px; padding: 2px 9px; }
+  .garage-footer { padding: 8px 10px 10px; }
+  .g-note { font-size: 12px; }
+  .g-action-btn { padding: 9px; font-size: 15px; margin-top: 6px; }
+
+  /* Crisp Touch Controls on narrow 360px-414px screens */
+  .touch-controls { left: 8px; right: 8px; bottom: calc(var(--band) + 10px); }
+  .touch-left, .touch-pedals, .touch-mini { gap: 5px; }
+  .touch-right { gap: 5px; }
+  .tc-btn { min-width: 46px; height: 48px; font-size: 16px; border-radius: 13px; }
+  .tc-sm { min-width: 40px; height: 40px; font-size: 14px; }
+  .tc-gas, .tc-brake, .tc-boost { padding: 0 10px; font-size: 12.5px; white-space: nowrap; }
+}
+
+@media (max-width: 390px) {
+  .minimap-wrap { width: 64px; height: 64px; }
+  .batt-pill { width: 72px; height: 20px; }
+  .hud-circle { width: 29px; height: 29px; font-size: 12px; }
+  .hud-tc { top: calc(max(8px, env(safe-area-inset-top)) + 166px); }
+  .dialogue-toast { bottom: calc(var(--band) + 106px); font-size: 11.5px; }
+  .tc-btn { min-width: 42px; height: 44px; font-size: 14px; }
+  .tc-sm { min-width: 36px; height: 36px; font-size: 13px; }
+  .tc-gas, .tc-brake, .tc-boost { padding: 0 8px; font-size: 11.5px; }
+  .hero-logo { font-size: 31px; }
+}
+
+/* Landscape Mobile Phones (short viewport height) */
+@media (max-height: 500px) and (max-width: 920px) {
+  #menu { padding: 5px 12px; overflow-y: auto; }
+  .garland-strip { display: none; }
+  .hero-logo { font-size: 26px; }
+  .hero-sub { font-size: 10px; }
+  .hero-tagline { font-size: 15px; margin-top: 1px; }
+  .hero-subline { display: none; }
+  .home-center { gap: 3px; }
+  .rules-summary { padding: 4px 12px; font-size: 12px; }
+  .play-cta { padding: 6px 14px; font-size: 16px; }
+  .dock-tiles { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .dock-tile { padding: 5px 8px; }
+  .sub-link { font-size: 11px; }
+  .home-foot { font-size: 10.5px; }
+  .hud-tc { top: 8px; max-width: 46vw; }
+  .minimap-wrap { width: 64px; height: 64px; }
+  .dialogue-toast { bottom: calc(var(--band) + 64px); font-size: 11.5px; }
+  #garage { flex-direction: row; }
+  .garage-drawer { width: min(330px, 52vw); height: 100%; border-top: none; border-left: 3px solid var(--led-pink); }
 }

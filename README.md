@@ -8,10 +8,14 @@
 
 A satirical **3D Dhaka auto-rickshaw ("Banglar Tesla") arcade driving web game** built with **TypeScript, Three.js, Vite, Custom GLSL Shaders**, and procedural **Web Audio**.
 
+[![Play Live on Vercel](https://img.shields.io/badge/Play%20Live-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://baper-rasta-xi.vercel.app/)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-Source%20Code-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SyedShefaulAlam/feat-3D-Dhaka-auto-rickshaw-game-with-smart-NPCs-events-SEO)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Three.js](https://img.shields.io/badge/Three.js-0.170-000000?style=for-the-badge&logo=three.js&logoColor=white)](https://threejs.org/)
 [![Vite](https://img.shields.io/badge/Vite-6.0-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-ffcb1f?style=for-the-badge)](./LICENSE)
+
+### 🎮 **[▶ Play Live Now on Vercel: baper-rasta-xi.vercel.app](https://baper-rasta-xi.vercel.app/)**
 
 <br />
 
@@ -50,11 +54,22 @@ A satirical **3D Dhaka auto-rickshaw ("Banglar Tesla") arcade driving web game**
 
 ---
 
-## 📸 Screenshots
+## 📸 Epic Screenshots Showcase
+
+| Night & Rain GLSL Shaders + Wet Neon Glow | 3D Rickshaw-Art Garage (Sundarbans Tiger) | Cinema Races ("আজকের শো") |
+| :---: | :---: | :---: |
+| ![Night & Rain Neon Dhaka](docs/screenshots/night_rain_neon.png) | ![3D Rickshaw Art Garage](docs/screenshots/garage_showroom.png) | ![Cinema Race Posters](docs/screenshots/races_cinema.png) |
+| *GLSL wet asphalt reflections, neon Mama bay & puddle ripples* | *Orbitable 3D showroom with Tiger hood & cassette radio* | *Hand-painted Dhaka cinema posters for all 3 arcade races* |
 
 | Baraat Bridal Car & Ornate Cargo Truck | Near-Miss KERS & BRTA Checkpoint | WASA Road-Digging Zone (Since 2018) |
 | :---: | :---: | :---: |
 | ![Wedding Car & Truck](docs/screenshots/wedding_car_truck.png) | ![Near-Miss & Checkpoint](docs/screenshots/nearmiss_checkpoint.png) | ![WASA Digging Zone](docs/screenshots/wasa_digging_zone.png) |
+| *Marigold-garlanded wedding sedan, painted truck & neon blades* | *Close-weave KERS recharge (`+৳500` + `+4%` battery)* | *Yellow-black WASA barrier, trench, & flying orange cones* |
+
+| Tesla vs Plane (Airport Runway Race) | দৈনিক যানজট Front-Page Newspaper | Dhaka Tong Tea Stall, Gate & Blockade |
+| :---: | :---: | :---: |
+| ![Tesla vs Plane Race](docs/screenshots/tesla_vs_plane.png) | ![Doinik Janjot Newspaper](docs/screenshots/newspaper_frontpage.png) | ![Dhaka Tong Stall & Gate](docs/screenshots/wedding_gate_tong.png) |
+| *Hazrat Shahjalal Airport runway sprint vs jetliner* | *Live crash photo, comic beatdown bursts & National Loss stamp* | *Tea stall uncles, Police Box, cycling signals & stray cow* |
 
 ---
 
@@ -82,32 +97,32 @@ A satirical **3D Dhaka auto-rickshaw ("Banglar Tesla") arcade driving web game**
 ## 🚀 Quick Start
 
 ```bash
-# 1. Install dependencies
+# 1. Clone this repository
+git clone https://github.com/SyedShefaulAlam/feat-3D-Dhaka-auto-rickshaw-game-with-smart-NPCs-events-SEO.git
+cd feat-3D-Dhaka-auto-rickshaw-game-with-smart-NPCs-events-SEO
+
+# 2. Install dependencies
 npm install
 
-# 2. Start local dev server (http://localhost:5173/)
+# 3. Start local dev server (http://localhost:5173/)
 npm run dev
 
-# 3. Typecheck & build production bundle into dist/
+# 4. Typecheck & build production bundle into dist/
 npm run typecheck
 npm run build
 
-# 4. Preview production build locally
+# 5. Preview production build locally
 npm run preview
 ```
 
 ---
 
-## 🌐 Deploying to GitHub & GitHub Pages (with Built-in SEO)
+## 🌐 Live Deployment & SEO
 
-This repository includes full technical SEO and automated GitHub Pages deployment out of the box:
-- **SEO Ready:** Complete bilingual `<title>` & `<meta description>`, Open Graph (`og:*`), Twitter Cards (`twitter:*`), `VideoGame` JSON-LD structured data (`index.html`), `public/robots.txt`, `public/sitemap.xml`, `public/site.webmanifest`, SVG favicon, and social preview card (`public/og-card.png`).
-- **GitHub Pages CI:** `.github/workflows/deploy.yml` builds with Vite (`base: './'` in `vite.config.ts`) and deploys `./dist` automatically on every push to `main`.
-
-To publish on GitHub Pages:
-1. Upload/push this repository to GitHub on branch `main`.
-2. Open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-3. Update the `Sitemap:` URL in `public/robots.txt`, `<loc>` in `public/sitemap.xml`, and `canonical`/`og:url` in `index.html` to your live `https://<username>.github.io/<repo>/` (or custom domain) URL.
+- **Live Hosted Game (Vercel):** [https://baper-rasta-xi.vercel.app/](https://baper-rasta-xi.vercel.app/)
+- **Source Repository (GitHub):** [SyedShefaulAlam/feat-3D-Dhaka-auto-rickshaw-game-with-smart-NPCs-events-SEO](https://github.com/SyedShefaulAlam/feat-3D-Dhaka-auto-rickshaw-game-with-smart-NPCs-events-SEO)
+- **SEO Ready:** Complete bilingual `<title>` & `<meta description>`, canonical & `hreflang` (`bn`, `en`, `x-default`), Open Graph (`og:*`), Twitter Cards, `VideoGame` JSON-LD structured data pointing to `https://baper-rasta-xi.vercel.app/`, plus [public/robots.txt](./public/robots.txt), [public/sitemap.xml](./public/sitemap.xml), [public/site.webmanifest](./public/site.webmanifest), SVG favicon, and social preview card ([public/og-card.png](./public/og-card.png)).
+- **Vercel / GitHub Pages:** Connected directly to Vercel (`Build Command: npm run build`, `Output Directory: dist`), plus automated GitHub Pages workflow in [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml).
 
 ---
 

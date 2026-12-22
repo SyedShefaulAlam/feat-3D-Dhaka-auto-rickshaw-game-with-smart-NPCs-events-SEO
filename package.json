@@ -15,6 +15,11 @@
     "bangladesh"
   ],
   "license": "MIT",
+  "homepage": "https://baper-rasta-xi.vercel.app/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SyedShefaulAlam/feat-3D-Dhaka-auto-rickshaw-game-with-smart-NPCs-events-SEO.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",

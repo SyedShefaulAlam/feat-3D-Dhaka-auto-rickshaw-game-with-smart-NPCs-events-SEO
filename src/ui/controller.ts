@@ -67,7 +67,7 @@ export class UiController {
     );
 
     this.bindUI();
-    if (window.innerWidth <= 680) {
+    if (window.innerWidth <= 780) {
       (el('help') as HTMLDetailsElement).open = false;
     }
     store.subscribe(() => this.syncStateToUi());
@@ -594,7 +594,9 @@ export class UiController {
     if (st.bestLoss > 0) {
       bestChip.classList.remove('hidden');
       bestChip.textContent = `${this.t('bestLoss')}: ${formatTaka(st.bestLoss, st.lang)}`;
-      if (st.totalRuns > 0) (el('help') as HTMLDetailsElement).open = false;
+      if (st.totalRuns > 0 || window.innerWidth <= 780) {
+        (el('help') as HTMLDetailsElement).open = false;
+      }
     } else {
       bestChip.classList.add('hidden');
     }
@@ -1357,8 +1359,8 @@ export class UiController {
     } else if (kind === 'credits') {
       title.textContent = bn ? 'ক্রেডিট' : 'Credits';
       body.innerHTML = bn
-        ? `<p>মূল কনসেপ্ট অনুপ্রেরণা: <strong>বাপের রাস্তা (BaperRasta.com)</strong>।</p><p>এই ৩ডি ওয়েব ভার্সনটি Three.js, TypeScript, প্রসিডিউরাল ক্যানভাস রিকশা-আর্ট এবং Web Audio API সিন্থেসাইজার দিয়ে সম্পূর্ণ লোকালি তৈরি করা হয়েছে।</p>`
-        : `<p>Inspired by <strong>Baper Rasta (BaperRasta.com)</strong>.</p><p>Built locally with Three.js, TypeScript, procedural 2D Canvas Dhaka Rickshaw Art textures, and a Web Audio API sound & retro radio synthesizer.</p>`;
+        ? `<p>মূল কনসেপ্ট অনুপ্রেরণা: <strong>বাপের রাস্তা (BaperRasta.com)</strong>।</p><p>এই ৩ডি ওয়েব ভার্সনটি Three.js, TypeScript, প্রসিডিউরাল ক্যানভাস রিকশা-আর্ট এবং Web Audio API সিন্থেসাইজার দিয়ে তৈরি।</p><p>🌐 লাইভ খেলুন: <a href="https://baper-rasta-xi.vercel.app/" target="_blank" rel="noopener noreferrer" style="color:#b3121b;font-weight:700">baper-rasta-xi.vercel.app ↗</a><br/>💻 সোর্স কোড: <a href="https://github.com/SyedShefaulAlam/feat-3D-Dhaka-auto-rickshaw-game-with-smart-NPCs-events-SEO" target="_blank" rel="noopener noreferrer" style="color:#b3121b;font-weight:700">GitHub Repository ↗</a></p>`
+        : `<p>Inspired by <strong>Baper Rasta (BaperRasta.com)</strong>.</p><p>Built with Three.js, TypeScript, procedural 2D Canvas Dhaka Rickshaw Art textures, and a Web Audio API sound & retro radio synthesizer.</p><p>🌐 Live App: <a href="https://baper-rasta-xi.vercel.app/" target="_blank" rel="noopener noreferrer" style="color:#b3121b;font-weight:700">baper-rasta-xi.vercel.app ↗</a><br/>💻 Source Code: <a href="https://github.com/SyedShefaulAlam/feat-3D-Dhaka-auto-rickshaw-game-with-smart-NPCs-events-SEO" target="_blank" rel="noopener noreferrer" style="color:#b3121b;font-weight:700">GitHub Repository ↗</a></p>`;
     } else {
       title.textContent = bn ? 'এক কাপ মালাই চা!' : 'One Cup of Malai Tea!';
       body.innerHTML = bn

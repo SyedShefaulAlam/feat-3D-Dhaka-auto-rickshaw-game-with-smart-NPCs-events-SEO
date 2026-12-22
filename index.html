@@ -20,6 +20,12 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="বাপের রাস্তা" />
 
+    <!-- Canonical & Bilingual Links -->
+    <link rel="canonical" href="https://baper-rasta-xi.vercel.app/" />
+    <link rel="alternate" hreflang="bn" href="https://baper-rasta-xi.vercel.app/" />
+    <link rel="alternate" hreflang="en" href="https://baper-rasta-xi.vercel.app/" />
+    <link rel="alternate" hreflang="x-default" href="https://baper-rasta-xi.vercel.app/" />
+
     <!-- Icons & PWA Manifest -->
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="apple-touch-icon" href="./og-card.png" />
@@ -27,12 +33,13 @@
 
     <!-- Open Graph (Facebook / LinkedIn / Discord) -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://baper-rasta-xi.vercel.app/" />
     <meta property="og:title" content="বাপের রাস্তা — Baper Rasta | 3D Dhaka Auto-Rickshaw Game" />
     <meta
       property="og:description"
       content="Give your kid a Banglar Tesla: no licence, no brakes. Smash through Dhaka traffic, evade angry mobs, pick up passengers, and race across Iconic Dhaka stands in 3D WebGL!"
     />
-    <meta property="og:image" content="./og-card.png" />
+    <meta property="og:image" content="https://baper-rasta-xi.vercel.app/og-card.png" />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="720" />
     <meta property="og:image:alt" content="বাপের রাস্তা (Baper Rasta) 3D Dhaka auto-rickshaw gameplay scene with Metro Rail, Tong tea stall, and Wedding Gate" />
@@ -42,12 +49,13 @@
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://baper-rasta-xi.vercel.app/" />
     <meta name="twitter:title" content="বাপের রাস্তা — Baper Rasta | 3D Dhaka Auto-Rickshaw Game" />
     <meta
       name="twitter:description"
       content="3D Three.js Dhaka auto-rickshaw arcade chaos: outrun buses & mobs, unlock rickshaw art, survive WASA digging & load-shedding!"
     />
-    <meta name="twitter:image" content="./og-card.png" />
+    <meta name="twitter:image" content="https://baper-rasta-xi.vercel.app/og-card.png" />
 
     <!-- Structured Data (VideoGame Schema) -->
     <script type="application/ld+json">
@@ -56,6 +64,8 @@
         "@type": "VideoGame",
         "name": "বাপের রাস্তা — Baper Rasta",
         "alternateName": ["Baper Rasta", "বাপের রাস্তা", "Banglar Tesla"],
+        "url": "https://baper-rasta-xi.vercel.app/",
+        "codeRepository": "https://github.com/SyedShefaulAlam/feat-3D-Dhaka-auto-rickshaw-game-with-smart-NPCs-events-SEO",
         "description": "A satirical 3D Three.js Dhaka auto-rickshaw arcade driving game featuring 7 Dhaka stands, 3 arcade races, smart NPC traffic AI, dynamic street events, a 3D rickshaw-art garage, and Potato-to-High WebGL scaling.",
         "genre": ["Arcade", "Driving", "3D Action", "Satire"],
         "gamePlatform": ["Web Browser", "WebGL"],
@@ -63,7 +73,7 @@
         "operatingSystem": "Any",
         "playMode": "SinglePlayer",
         "inLanguage": ["bn", "en"],
-        "image": "./og-card.png",
+        "image": "https://baper-rasta-xi.vercel.app/og-card.png",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -268,12 +278,26 @@
             <button id="btnDisclaimer" data-i18n="disclaimer">ডিসক্লেইমার</button> ·
             <button id="btnCredits" data-i18n="credits">ক্রেডিট</button> ·
             <button id="btnFeedback" data-i18n="feedback">মতামত</button> ·
+            <a
+              href="https://github.com/SyedShefaulAlam/feat-3D-Dhaka-auto-rickshaw-game-with-smart-NPCs-events-SEO"
+              target="_blank"
+              rel="noopener noreferrer"
+            >GitHub</a> ·
             <button id="btnLangToggle" data-i18n="switchLang">English</button>
           </nav>
-          <div class="maker-badge">
-            <span class="maker-avatar">🛺</span>
-            <span class="maker-txt">Made for <strong>Baper Rasta</strong> ↗</span>
-          </div>
+          <a
+            id="githubRepoBadge"
+            class="maker-badge"
+            href="https://github.com/SyedShefaulAlam/feat-3D-Dhaka-auto-rickshaw-game-with-smart-NPCs-events-SEO"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Baper Rasta GitHub Repository"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.38 7.86 10.9.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/>
+            </svg>
+            <span class="maker-txt">GitHub · <strong>Baper Rasta</strong> ↗</span>
+          </a>
         </footer>
       </section>
 

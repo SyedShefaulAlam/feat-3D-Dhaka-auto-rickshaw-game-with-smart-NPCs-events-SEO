@@ -1,7 +1,5 @@
 # robots.txt for বাপের রাস্তা (Baper Rasta)
-# Update the Sitemap line to your deployed domain or GitHub Pages URL when publishing.
-
 User-agent: *
 Allow: /
 
-Sitemap: ./sitemap.xml
+Sitemap: https://baper-rasta-xi.vercel.app/sitemap.xml
